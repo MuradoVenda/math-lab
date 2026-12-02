@@ -183,7 +183,7 @@ h1:focus,h1:focus-visible{outline:none}
 
 .dexcard.caught{width:100%;cursor:pointer;color:var(--ink)}.dexcard.caught:hover{border-color:var(--a);transform:translateY(-2px)}#dexDetail{width:min(390px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:3px solid #478e83;border-radius:24px;padding:24px;background:var(--surface);color:var(--ink);text-align:center;box-shadow:0 18px 70px #0005}#dexDetail::backdrop{background:#122b40a6}.dexclose{position:absolute;right:12px;top:12px;min-width:44px;padding:4px}.dexnumber{color:var(--muted);font-size:13px;letter-spacing:1px;margin:8px auto}.dexportrait{background:radial-gradient(circle,#fff,#c7e9c7);border-radius:18px;margin:14px 0;display:grid;place-items:center;height:clamp(130px,32vh,230px)}.dexportrait img{width: min(220px,100%);height:100%;object-fit:contain;image-rendering:pixelated}#dexTitle{font-size:30px}.dextier{display:inline-block;border-radius:20px;padding:4px 14px;font-weight:700;background:#dcefdc;color:#246342}.dextier.rare{background:#dce6ff;color:#284ba5}.dextier.legend{background:#ffe8a7;color:#795000}.dexcount{display:flex;justify-content:space-between;align-items:center;padding:12px;border-top:1px solid var(--line);margin:10px 0}.dexcount strong{font-size:24px}.dexback{width:100%}
 #dexDetail{width:min(560px,calc(100% - 32px))}.pkfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}.pkfacts div{background:var(--soft);padding:10px;border-radius:10px}.pkfacts small{display:block;color:var(--muted)}.pkstat{display:grid;grid-template-columns:100px 1fr 36px;align-items:center;gap:8px;margin:7px 0;font-size:13px;text-align:left}.pkbar{height:9px;background:var(--soft);border-radius:8px;overflow:hidden}.pkbar i{display:block;height:100%;background:var(--fr)}.pkbio{text-align:left;margin:14px 0}.pktype{display:inline-block;background:var(--soft);border-radius:12px;padding:4px 12px;margin:3px;font-weight:600;text-transform:capitalize}.stacked-fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.15}.stacked-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.stacked-fr>span:last-child{padding:0 .2em}
-</style>
+.pathgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0}.pathlane h2{margin-bottom:18px}.pathcard{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none;min-height:82px}.pathcard .ico{flex:none;background:var(--soft)}.pathcard strong,.pathcard small{display:block}.pathcard small{color:var(--muted)}.pathcard.complete{border-color:var(--fr)}.patharrow{text-align:center;color:var(--muted);font-size:24px;line-height:32px}.pathcard:hover{border-color:var(--a)}@media(max-width:650px){.pathgrid{grid-template-columns:1fr}} .world{position:relative;height:clamp(540px,70vh,740px);margin:24px 0;border:4px solid #487b50;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 90% 80%,#8ed8e9 0 15%,transparent 16%),radial-gradient(ellipse at 12% 85%,#77b56a 0 18%,transparent 19%),repeating-linear-gradient(45deg,#b9e19a 0 18px,#b3db93 18px 36px)}.world svg{position:absolute;width:100%;height:100%}.stageNode{position:absolute;transform:translate(-50%,-50%);width:29%;max-width:210px;display:grid;justify-items:center;text-align:center;gap:5px;text-decoration:none;color:#173c32;font-size:clamp(11px,1.6vw,16px);line-height:1.2}.stageNode b{background:#fff4bd;border:3px solid #7d5934;border-radius:12px;padding:9px 15px;box-shadow:0 4px #7d5934;font-size:20px}.stageNode span{background:#fffdf0;border:1px solid #77975e;border-radius:7px;padding:6px;width:100%;font-weight:600}.arenaNode{position:absolute;bottom:5%;right:5%;background:#fff1a8;color:#493a20;padding:12px;border:3px solid #a87845;border-radius:10px;text-decoration:none;font-weight:700} .world.adventure{height:clamp(650px,76vh,850px);background:#a9ce80;border-color:#355e46;box-shadow:0 6px #355e46}.landmark{width:28%;max-width:200px;gap:2px}.landmark i,.arenaNode i{font-style:normal;font-size:clamp(32px,5vw,58px);line-height:1;filter:drop-shadow(0 4px 0 #315a4660)}.landmark b{font-size:15px;padding:4px 12px;border-radius:20px;border-width:2px;box-shadow:0 2px #7d5934}.landmark span{box-shadow:0 2px #42644750;font-size:clamp(11px,1.5vw,15px)}.landmark.mastered b{background:#ffdc67}.landmark:hover,.landmark:focus-visible{filter:brightness(1.1);z-index:2}.adventure .arenaNode{left:85%;top:82%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:25%;max-width:170px;text-align:center;display:grid;justify-items:center;padding:6px;font-size:clamp(11px,1.5vw,15px)}@media(max-width:600px){.world.adventure{height:660px}.landmark span{padding:4px 2px;overflow-wrap:anywhere}.landmark i,.arenaNode i{font-size:32px}}</style>
 </head>
 <body>
 <a href="#main" class="skip" id="skip-link">Skip to content</a>
@@ -523,7 +523,7 @@ const best=k=>data.games[k];
 function gamesHome(){
  stopGame();gameView=null;
  const line={sprint:best('sprint-mix')?`Best mixed score: ${best('sprint-mix')}`:'No score yet',match:best('match-times')?`Best times-table board: ${best('match-times')} moves`:'No score yet',line:best('line')?`Best score: ${best('line')} of 800`:'No score yet'};
- $('main').innerHTML=`<h1 tabindex="-1">Games</h1><p class="lead">Short rounds that put the ideas to work.</p><div class="games">${GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="gico" aria-hidden="true">${g.icon}</span><strong>${g.name}</strong><span>${g.desc}</span><small>${line[g.id]}</small></button>`).join('')}</div>`;
+ $('main').innerHTML=`<h1 tabindex="-1">Training Arena</h1><p class="lead">Build fluency, earn medals and collect Pokémon.</p><div class="games">${GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="gico" aria-hidden="true">${g.icon}</span><strong>${g.name}</strong><span>${g.desc}</span><small>${line[g.id]}</small></button>`).join('')}</div>`;
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openGame(b.dataset.g));
 }
 function openGame(g){
@@ -531,7 +531,7 @@ function openGame(g){
  const info=GAMES.find(x=>x.id===g);
  $('main').innerHTML=`<div class="row between"><h1 tabindex="-1">${info.name}</h1><button id="back">All games</button></div><p class="lead">${info.desc}</p><div id="game" style="margin-top:22px"></div>`;
  $('back').onclick=gamesHome;
- ({sprint:()=>sprintSetup($('game'),'mix'),match:matchGame,line:lineGame})[g]();
+ ({sprint:()=>sprintSetup($('game'),'muldiv'),match:matchGame,line:lineGame})[g]();
  $('main').querySelector('h1').focus({preventScroll:true});
 }
 const barSvg=([n,d])=>`<svg viewBox="0 0 400 46" style="width:min(360px,100%);display:block;margin:0 auto 16px" role="img" aria-label="Bar with ${n} of ${d} equal parts shaded">${Array.from({length:d},(_,i)=>rect(2+i*396/d,2,396/d,42,i<n?FB:EMPTY,'stroke="var(--ink)" stroke-width="1.5"')).join('')}</svg>`;
@@ -549,8 +549,8 @@ function choicesFor(p){
 function sprintSetup(box,id){
  stopGame();
  const key='sprint-'+id,isMix=id==='mix';
- box.innerHTML=`<section class="panel work play">${isMix?'<h2>Mixed questions from all topics</h2>':`<h2>${byId(id).name} sprint</h2>`}<p>You have 60 seconds. Each correct answer earns 10 points, plus a streak bonus. A wrong answer ends your streak. Keys 1 to 4 also work.</p><p>Best score: <b>${best(key)||0}</b></p><button class="primary" id="go">Start sprint</button></section>`;
- box.querySelector('#go').onclick=()=>runSprint(box,id);
+ box.innerHTML=`<section class="panel work play">${isMix?'<h2>Mixed questions from all topics</h2>':`<h2>${(byId(id)?.name||'Quick division')} sprint</h2>`}<p>You have 60 seconds. Each correct answer earns 10 points, plus a streak bonus. A wrong answer ends your streak. Keys 1 to 4 also work.</p><div class="seg">${[['integers','Addition & subtraction'],['muldiv','Times tables'],['division','Quick division'],['percent','Percent & decimal']].map(([k,n])=>`<button data-drill="${k}" aria-pressed="${id===k}">${n}</button>`).join('')}</div><p>Best score: <b>${best(key)||0}</b></p><p>Gold: 30 correct / 95% · Silver: 20 / 90% · Bronze: 10 / 80%.</p><button class="primary" id="go">Start sprint</button></section>`;
+ box.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>sprintSetup(box,b.dataset.drill));box.querySelector('#go').onclick=()=>runSprint(box,id);
 }
 function runSprint(box,id){
  stopGame();
@@ -558,8 +558,8 @@ function runSprint(box,id){
  box.innerHTML=`<section class="panel work play"><div class="row between"><div class="stats"><span>Score <b id="sc">0</b></span><span>Streak <b id="st">0</b></span></div><div class="stats"><span><b id="tm">60</b> s</span></div></div><div class="timebar"><i id="tb"></i></div><div id="qa"></div><p id="fb" class="flash" aria-live="polite"></p><button id="quit">End now</button></section>`;
  const q=s=>box.querySelector(s);
  const ask=()=>{
-  const t=id==='mix'?pick(TOPICS).id:id;p=GEN[t](right<5?1:2);opts=choicesFor(p);locked=false;
-  q('#qa').innerHTML=`<div id="hunt" class="hunt"><div class="capture"><img class="wild" src="${sprite(s.wild)}" alt="${PK_NAMES[s.wild-1]}"></div><strong>${s.caught?'Caught:':'Wild encounter:'} ${PK_NAMES[s.wild-1]}</strong><p>${s.caught?'Added to your Pokédex!':'Solve the problem to catch it!'}</p></div><p id="question">${p.q}</p>${p.bar?barSvg(p.bar):''}<div class="answers">${opts.map((o,i)=>`<button data-i="${i}"><kbd>${i+1}</kbd>${o.label}</button>`).join('')}</div>`;
+  const t=id==='mix'?pick(TOPICS).id:id;p=t==='division'?(()=>{const a=ri(1,12),b=ri(1,12);return P(`${a*b} ÷ ${b} = ?`,a,'Use multiplication.',`${a} × ${b} = ${a*b}`)})():t==='muldiv'?(()=>{const a=ri(1,12),b=ri(1,12);return P(`${a} × ${b} = ?`,a*b,'Think of equal groups.',`${a*b}`)})():GEN[t](right<5?1:2);opts=choicesFor(p);locked=false;
+  q('#qa').innerHTML=`<p id="question">${p.q}</p>${p.bar?barSvg(p.bar):''}<div class="answers">${opts.map((o,i)=>`<button data-i="${i}"><kbd>${i+1}</kbd>${o.label}</button>`).join('')}</div>`;
   q('#qa').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
  };
  const choose=i=>{
@@ -571,11 +571,11 @@ function runSprint(box,id){
   q('#sc').textContent=score;q('#st').textContent=streak;
   gameKeys.next=setTimeout(()=>{if(gameTimer){q('#fb').textContent='';ask()}},ok?350:1300);
  };
- const finish=()=>{
-  stopGame();clearTimeout(gameKeys.next);gameKeys.fn=null;
+ let finished=false;const finish=()=>{
+  if(finished)return;finished=true;stopGame();clearTimeout(gameKeys.next);gameKeys.fn=null;
   const record=score>(best(key)||0);if(record){data.games[key]=score;save()}
-  box.innerHTML=`<section class="panel work play"><h2>${record?'New best score':'Time to review'}</h2><p class="big">${score} points</p><p>${right} correct out of ${total} answered. Best: ${best(key)||0}.</p>${missed.length?`<h3>Worth another look</h3><ul>${missed.slice(-5).map(m=>`<li>${m}</li>`).join('')}</ul>`:''}<button class="primary" id="again">Play again</button></section>`;
-  box.querySelector('#again').onclick=()=>runSprint(box,id);box.querySelector('#again').focus({preventScroll:true});
+  box.innerHTML=`<section class="panel work play"><h2>${record?'New best score':'Time to review'}</h2><p class="big">${score} points</p><p>${right} correct out of ${total} answered. Best: ${best(key)||0}.</p>${missed.length?`<h3>Worth another look</h3><ul>${missed.slice(-5).map(m=>`<li>${m}</li>`).join('')}</ul>`:''}${arenaReward(right>=30&&right/total>=.95?3:right>=20&&right/total>=.9?2:right>=10&&right/total>=.8?1:0)}<button class="primary" id="again">Play again</button></section>`;
+  nav();box.querySelector('#again').onclick=()=>runSprint(box,id);box.querySelector('#again').focus({preventScroll:true});
  };
  gameKeys.fn=k=>choose(+k-1);
  q('#quit').onclick=finish;
@@ -604,7 +604,7 @@ function matchGame(deck='times'){
   if(busy||open.includes(i)||el.classList.contains('good'))return;face(i,true);open.push(i);if(open.length<2)return;
   moves++;box.querySelector('#mv').textContent=moves;const[a,b]=open;
   if(cards[a].i===cards[b].i){els[a].classList.add('good');els[b].classList.add('good');open=[];
-   if(++found===8){const record=!best(key)||moves<best(key);if(record){data.games[key]=moves;save()}box.querySelector('#mm').innerHTML=`<p class="msg good">All pairs found in ${moves} moves.${record?' That is your best so far.':''}</p>`}}
+   if(++found===8){const record=!best(key)||moves<best(key);if(record){data.games[key]=moves;save()}box.querySelector('#mm').innerHTML=`<p class="msg good">All pairs found in ${moves} moves.${record?' That is your best so far.':''}</p>${arenaReward(moves<=12?3:moves<=18?2:1)}`;nav()}}
   else{busy=true;gameTimer=setTimeout(()=>{face(a,false);face(b,false);open=[];busy=false},1100)}
  });
  box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{stopGame();matchGame(b.dataset.d)});
@@ -626,7 +626,7 @@ function lineGame(){
   q('#lock').onclick=()=>{
    if(done){if(++k<rounds.length){show();return}
     const record=total>(best('line')||0);if(record){data.games.line=total;save()}
-    box.innerHTML=`<section class="panel work play"><h2>${record?'New best score':'Round complete'}</h2><p class="big">${total} of ${rounds.length*100}</p><button class="primary" id="again">Play again</button></section>`;q('#again').onclick=lineGame;return}
+    box.innerHTML=`<section class="panel work play"><h2>${record?'New best score':'Round complete'}</h2><p class="big">${total} of ${rounds.length*100}</p>${arenaReward(total>=760?3:total>=680?2:total>=560?1:0)}<button class="primary" id="again">Play again</button></section>`;nav();q('#again').onclick=lineGame;return}
    done=true;const pos=(r.v-r.lo)/(r.hi-r.lo),guess=q('#guess').value/1000,off=Math.abs(pos-guess),pts=Math.max(0,Math.round(100-Math.max(0,off-.01)*500));total+=pts;
    q('#guess').disabled=true;const t=q('#truth');t.hidden=false;t.style.left=`calc(14px + (100% - 28px) * ${pos})`;
    q('#ls').textContent=total;const val=r.lo+guess*(r.hi-r.lo);
@@ -668,30 +668,26 @@ function showPokemon(i){const count=dex()[i];if(!count)return;const d=$('dexDeta
 
 function catchPokemon(i){const d=dex(),isNew=!d[i];d[i]=(d[i]||0)+1;save();const el=$('hunt');if(!el)return;el.innerHTML=`<div class="capture"><div class="pokeball flying"></div><img class="wild vanish" src="${sprite(i)}" alt="${PK_NAMES[i-1]}"></div><strong>${isNew?'New discovery!':'Caught again!'} ${PK_NAMES[i-1]}</strong><p>${legendary.includes(i)?'Legendary / Mythical!':rare.includes(i)?'Rare find!':'Caught successfully!'} · <a href="#dex">View Pokédex</a></p>`;}
 
+function arenaReward(level){if(!level)return '<p>Keep training to earn a medal.</p>';const odds=[[75,23,2],[40,50,10],[10,65,25]][level-1],r=Math.random()*100,i=pick(r<odds[2]?legendary:r<odds[2]+odds[1]?rare:common);catchPokemon(i);return `<div class="panel"><h2>${['Bronze','Silver','Gold'][level-1]} medal!</h2><img width="96" src="${sprite(i)}" alt="${PK_NAMES[i-1]}"><p>${PK_NAMES[i-1]} caught! <a href="#dex">Pokédex</a></p></div>`;}
 const atGames=()=>location.hash==='#games';
 function nav(){
- $('nav').innerHTML=`<a href="#home" ${topic||atGames()?'':'aria-current="page"'}><span class="ico">⌂</span>All topics<span></span></a>`+`<a href="#dex"><span class="ico">◉</span>Pokédex<span>${Object.keys(dex()).length}/151</span></a>`+TOPICS.map(t=>`<a href="#${t.id}" ${topic===t?'aria-current="page"':''}><span class="ico" aria-hidden="true">${t.icon}</span>${t.name}${data.quiz[t.id]?'<span class="done" aria-label="completed">✓</span>':'<span></span>'}</a>`).join('');
+ $('nav').innerHTML=`<a href="#home" ${topic||atGames()?'':'aria-current="page"'}><span class="ico">⌂</span>World Map<span></span></a><a href="#games"><span class="ico">★</span>Training Arena<span></span></a>`+`<a href="#dex"><span class="ico">◉</span>Pokédex<span>${Object.keys(dex()).length}/151</span></a>`+TOPICS.map(t=>`<a href="#${t.id}" ${topic===t?'aria-current="page"':''}><span class="ico" aria-hidden="true">${t.icon}</span>${t.name}${data.quiz[t.id]?'<span class="done" aria-label="completed">✓</span>':'<span></span>'}</a>`).join('');
  const n=TOPICS.filter(t=>data.quiz[t.id]).length;
  $('progress').textContent=`${n} of ${TOPICS.length} topics mastered`;
  $('meter').style.width=n/TOPICS.length*100+'%';
 }
 
 
-const POS={wide:{integers:[17,15],muldiv:[50,15],patterns:[83,15],fractions:[17,50],area:[50,50],equations:[83,50],percent:[17,85],functions:[83,85]},
- narrow:{integers:[26,12],muldiv:[74,12],fractions:[26,37],area:[74,37],percent:[26,62],equations:[74,62],patterns:[26,87],functions:[74,87]}};
 function home(){
- const wide=$('main').clientWidth>=640,pos=POS[wide?'wide':'narrow'],h=wide?430:600;
- const next=(data.last&&!data.quiz[data.last]&&byId(data.last))||TOPICS.find(t=>!data.quiz[t.id])||TOPICS[0];
- let paths='';const seen=new Set();
- for(const t of TOPICS)for(const l of t.links){const k=[t.id,l].sort().join('|');if(seen.has(k))continue;seen.add(k);const[a,b]=pos[t.id],[c,d]=pos[l];paths+=`<path data-k="${k}" d="M${a} ${b}L${c} ${d}" vector-effect="non-scaling-stroke"/>`}
- $('main').innerHTML=`<div class="homehead"><div><h1 tabindex="-1">See how math works</h1><p class="lead">Move the models, learn the idea, then try it yourself. Every topic is open.</p></div><a class="chip" href="#${next.id}" id="start">${data.last?'Continue with':'Start with'}&nbsp;<b>${next.name}</b></a></div>
- <div id="map" class="${wide?'':'narrow'}" style="height:${h}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>${TOPICS.map(t=>`<a class="node ${data.quiz[t.id]?'complete':''}" data-id="${t.id}" href="#${t.id}" style="left:${pos[t.id][0]}%;top:${pos[t.id][1]}%"><span class="ico" aria-hidden="true">${t.icon}</span><span><strong>${t.name}</strong><small>${data.quiz[t.id]?'✓ Mastered':data.solved[t.id]?data.solved[t.id]+' problems solved':t.short}</small></span></a>`).join('')}</div>
- <p>Lines join related topics. Point at a topic to see its connections.</p><section class="panel homeplay"><div><h2>Learn, master, collect!</h2><p>Complete 5 questions in Addition & Subtraction or 10 in other lessons to catch a Pokémon.</p></div><a class="chip" href="#dex">Pokédex</a></section>`;
- for(const node of document.querySelectorAll('.node')){
-  const id=node.dataset.id,t=byId(id);
-  const hi=on=>{document.querySelectorAll('#map path').forEach(p=>{const[a,b]=p.dataset.k.split('|');const rel=(a===id&&t.links.includes(b))||(b===id&&t.links.includes(a));p.classList.toggle('on',on&&rel)});document.querySelectorAll('.node').forEach(n=>n.classList.toggle('near',on&&t.links.includes(n.dataset.id)))};
-  node.onpointerenter=node.onfocus=()=>hi(true);node.onpointerleave=node.onblur=()=>hi(false);
- }
+ const order=['integers','muldiv','fractions','percent','patterns','area','equations','functions'];
+ const coords=[[17,17],[49,14],[81,23],[80,48],[49,44],[18,48],[24,78],[57,77]];
+ const buildings=['🏡','🌲','🏝️','⛵','⛺','🏰','⛰️','🗼'];
+ const road='M170 170 Q300 70 490 140 T810 230 Q920 350 800 480 Q650 550 490 440 T180 480 Q90 630 240 780 Q400 860 570 770 Q710 700 850 820';
+ let seed=17;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ let terrain='';for(let i=0;i<220;i++){const x=Math.floor(rand()*125)*8,y=Math.floor(rand()*125)*8;terrain+=`<rect x="${x}" y="${y}" width="8" height="4" fill="${i%3?'#8db76a':'#c6d98b'}" opacity=".65"/>`}
+ const tree=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-5 12h10v17h-10z" fill="#79543b"/><path d="M-24 12h48v-10h-8v-12h-8v-12h-16v12h-8v12h-8z" fill="#39724c"/><path d="M-16 2h32v-12h-8v-12h-16v12h-8z" fill="#65a15b"/></g>`;
+ for(const [x,y] of [[50,80],[95,65],[280,260],[325,285],[365,250],[35,390],[70,440],[45,580],[95,620],[370,650],[420,680],[920,90],[960,135],[930,570],[950,620],[690,900],[730,940],[110,920],[155,950]])terrain+=tree(x,y);
+ $('main').innerHTML=`<h1 tabindex="-1">Math World</h1><p class="lead">Choose any stage. Master lessons to collect Pokémon.</p><div class="world adventure"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><rect width="1000" height="1000" fill="#a9ce80"/><path d="M0 0H340L300 90 100 120 0 240Z M0 720L130 680 340 850 280 1000H0Z" fill="#79ad69"/><path d="M1000 0H820L740 90 760 150 900 190 1000 160Z M1000 650L900 620 760 690 740 860 820 1000H1000Z" fill="#68b8cf" stroke="#e6d69a" stroke-width="18"/><path d="M0 335Q220 300 350 365T650 330T1000 360" fill="none" stroke="#e3d49b" stroke-width="48"/><path d="M0 335Q220 300 350 365T650 330T1000 360" fill="none" stroke="#71bcd2" stroke-width="32"/>${terrain}<path d="${road}" fill="none" stroke="#886747" stroke-width="31" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#f1d49a" stroke-width="22" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff0bb" stroke-width="3" stroke-dasharray="9 14"/></svg>${order.map((id,i)=>{const t=byId(id),[x,y]=coords[i];return `<a class="stageNode landmark ${data.quiz[id]?'mastered':''}" href="#${id}" style="left:${x}%;top:${y}%"><i aria-hidden="true">${buildings[i]}</i><b>${data.quiz[id]?'★':i+1} · ${t.icon}</b><span>${t.name}</span></a>`}).join('')}<a class="arenaNode" href="#games"><i aria-hidden="true">🏟️</i>Training Arena</a></div><p>Stages are open to everyone. Train for medals or explore a lesson at your own pace.</p><a class="chip" href="#dex">Pokédex · ${Object.keys(dex()).length}/151</a>`;
 }
 
 /* topic page */
@@ -721,7 +717,7 @@ function mastery(){
  let accepted=false;
  function advance(){if(!accepted)return;accepted=false;m.correct++;data.solved[id]=(data.solved[id]||0)+1;if(m.correct===total){data.quiz[id]=true;m.reward=encounter(m.level);catchPokemon(m.reward);save();mastery();const el=$('hunt');if(el)el.innerHTML=`<div class="capture"><div class="pokeball flying"></div><img class="wild vanish" src="${sprite(m.reward)}" alt="${PK_NAMES[m.reward-1]}"></div><strong>${PK_NAMES[m.reward-1]} caught!</strong><p><a href="#dex">View Pokédex</a></p>`;nav();return}save();mastery();$('answer')?.focus({preventScroll:true});}
  function grade(e){e?.preventDefault();if(accepted){advance();return}const r=parseAnswer(input.value);if(!r){feedback.className='msg bad';feedback.textContent=p.fraction?'Enter a fraction such as 1/2.':'Enter a number.';return}if(Math.abs(r.v-p.a)>=1e-9){feedback.className='msg bad';feedback.textContent='Not quite. Try again or use the hint.';return}if(p.lowest&&!(r.d&&gcd(r.n,r.d)===1)){feedback.className='msg bad';feedback.textContent='Correct value! Write it in simplest fraction form.';return}accepted=true;input.readOnly=true;feedback.className='msg good';feedback.textContent='Correct! '+p.why;check.textContent=m.correct+1===total?'Catch Pokémon':'Next Question';check.focus({preventScroll:true});}
- form.addEventListener('submit',grade);check.addEventListener('click',grade);
+ form.addEventListener('submit',grade);
 
 }
 
@@ -854,7 +850,7 @@ function route(focus){
  const id=location.hash.slice(1);topic=byId(id)||null;
  if(topic){data.last=id;save()}
  stopGame();gameView=null;document.title=topic?`${topic.name} · Math Lab`:atGames()?'Games · Math Lab':'Math Lab';
- menu(false);nav();topic?topicPage():id==='dex'?dexPage():home();
+ menu(false);nav();topic?topicPage():id==='dex'?dexPage():id==='games'?gamesHome():home();
  if(focus){scrollTo(0,0);$('main').querySelector('h1').focus({preventScroll:true})}
 }
 function menu(open){document.body.classList.toggle('menu',open);$('menuBtn').setAttribute('aria-expanded',open)}
